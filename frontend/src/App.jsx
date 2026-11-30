@@ -12,10 +12,12 @@ import OrderDetails from "./pages/OrderDetails/OrderDetails";
 import AdminOrders from "./pages/AdminOrders/AdminOrders";
 import AdminProducts from "./pages/AdminProducts/AdminProducts";
 import BackButton from "./components/BackButton/BackButton";
+import HealthChecker from "./components/HealthChecker";
 
 function App() {
   return (
     <>
+      <HealthChecker />
       <Navbar />
       <ScrollToTop />
       <BackButton />
