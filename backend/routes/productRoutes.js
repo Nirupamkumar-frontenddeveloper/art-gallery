@@ -88,6 +88,7 @@ const validateProduct = (product) => {
     "prints",
     "journals",
     "notepad",
+    "planner",
     "paintings",
     "posters",
     "postcards",
