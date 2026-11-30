@@ -8,6 +8,9 @@ import { FaWhatsapp, FaStar } from "react-icons/fa";
 function Home() {
   const { products } = useProducts();
   const bestSellers = products.filter((item) => item.bestSeller);
+  const plannerProduct = products.find(
+    (item) => item.category?.toLowerCase() === "planner",
+  );
 
   const [reviews, setReviews] = useState([]);
   const [name, setName] = useState("");
@@ -192,6 +195,24 @@ function Home() {
                 <h3>Notepad</h3>
                 <span className="art-btn collection-btn">
                   Explore Collection →
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            to="/planner"
+            className="featured-card planner-card"
+          >
+            <img
+              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1796057543/ee2a72a1-5888-435d-8721-d468dd03e7ac_ljcbyr.png"
+              alt="Planner"
+            />
+            <div className="featured-overlay">
+              <div>
+                <h3>Planner</h3>
+                <span className="art-btn collection-btn">
+                  Explore Collection &rarr;
                 </span>
               </div>
             </div>

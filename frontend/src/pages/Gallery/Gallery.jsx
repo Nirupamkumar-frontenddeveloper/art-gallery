@@ -3,17 +3,18 @@ import { Link } from "react-router-dom";
 import { useProducts } from "../../context/productStore";
 import "./Gallery.css";
 
-function Gallery() {
+function Gallery({ standaloneCategory }) {
   const { category } = useParams();
   const { products } = useProducts();
+  const activeCategory = category || standaloneCategory;
 
   const filteredProducts = products.filter(
-    (item) => item.category === category
+    (item) => item.category?.toLowerCase() === activeCategory?.toLowerCase()
   );
 
   const categoryTitle =
-    category?.charAt(0).toUpperCase() +
-    category?.slice(1);
+    activeCategory?.charAt(0).toUpperCase() +
+    activeCategory?.slice(1);
 
   return (
     <div className="gallery-page">

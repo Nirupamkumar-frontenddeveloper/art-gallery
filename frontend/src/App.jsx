@@ -25,6 +25,7 @@ function App() {
         <Route path="/" element={<Home />} />
 
         <Route path="/paintings/:category" element={<Gallery />} />
+        <Route path="/planner" element={<Gallery standaloneCategory="planner" />} />
 
         <Route
           path="/cart"

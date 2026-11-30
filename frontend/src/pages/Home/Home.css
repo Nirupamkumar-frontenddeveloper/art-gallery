@@ -270,6 +270,10 @@
   transition:none;
 }
 
+.featured-card.planner-card img{
+  object-fit:contain;
+}
+
 .large{
   grid-column:1;
   grid-row:1 / span 2;
@@ -277,10 +281,6 @@
 
 .featured-card:not(.large){
   height:100%;
-}
-
-.featured-card:first-child {
-  grid-column: span 2;
 }
 
 .featured-overlay{
