@@ -22,6 +22,26 @@ import { API_URL } from "../../context/productStore";
 
 import "./Checkout.css";
 
+let razorpayScriptPromise;
+
+const loadRazorpay = () => {
+  if (window.Razorpay) return Promise.resolve();
+  if (!razorpayScriptPromise) {
+    razorpayScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = () => {
+        razorpayScriptPromise = null;
+        reject(new Error("Could not load payment checkout"));
+      };
+      document.body.appendChild(script);
+    });
+  }
+  return razorpayScriptPromise;
+};
+
 
 function Checkout() {
 
@@ -58,6 +78,10 @@ function Checkout() {
   const [couponMessage, setCouponMessage] = useState("");
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [availableCoupons, setAvailableCoupons] = useState([]);
+
+  useEffect(() => {
+    loadRazorpay().catch(() => {});
+  }, []);
 
   useEffect(() => {
     axios.get(`${API_URL}/coupons`).then(({ data }) => setAvailableCoupons(data)).catch(() => setAvailableCoupons([]));
@@ -375,6 +399,8 @@ function Checkout() {
 
 
       try {
+
+        await loadRazorpay();
 
         // CREATE RAZORPAY ORDER
 

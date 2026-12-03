@@ -5,6 +5,11 @@ import axios from "axios";
 import { useProducts } from "../../context/productStore";
 import { FaWhatsapp, FaStar } from "react-icons/fa";
 
+const optimizeCloudinaryImage = (url, width) =>
+  url?.includes("/image/upload/")
+    ? url.replace("/image/upload/", `/image/upload/f_auto,q_auto,w_${width}/`)
+    : url;
+
 function Home() {
   const { products } = useProducts();
   const bestSellers = products.filter((item) => item.bestSeller);
@@ -115,8 +120,10 @@ function Home() {
 
         <div className="hero-right">
           <img
-            src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1788366402/ChatGPT_Image_Sep_2_2026_09_55_57_PM_qrydgd.png"
+            src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1788366402/ChatGPT_Image_Sep_2_2026_09_55_57_PM_qrydgd.png", 1440)}
             alt="Artwork"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
       </section>
@@ -133,8 +140,10 @@ function Home() {
             className="featured-card standard"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218625/ChatGPT_Image_Sep_12_2026_06_31_48_PM_wdcpky.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218625/ChatGPT_Image_Sep_12_2026_06_31_48_PM_wdcpky.png", 900)}
               alt="Bookmarks"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -151,8 +160,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218616/ChatGPT_Image_Sep_12_2026_06_33_09_PM_bbys2o.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218616/ChatGPT_Image_Sep_12_2026_06_33_09_PM_bbys2o.png", 900)}
               alt="Prints"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -169,8 +180,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218617/ChatGPT_Image_Sep_12_2026_06_35_04_PM_t0xduw.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218617/ChatGPT_Image_Sep_12_2026_06_35_04_PM_t0xduw.png", 900)}
               alt="Journals"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -187,8 +200,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218615/ChatGPT_Image_Sep_12_2026_06_36_01_PM_urh0v9.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218615/ChatGPT_Image_Sep_12_2026_06_36_01_PM_urh0v9.png", 900)}
               alt="Notepad"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -205,8 +220,10 @@ function Home() {
             className="featured-card planner-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1796057543/ee2a72a1-5888-435d-8721-d468dd03e7ac_ljcbyr.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1796057543/ee2a72a1-5888-435d-8721-d468dd03e7ac_ljcbyr.png", 900)}
               alt="Planner"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -223,8 +240,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218618/ChatGPT_Image_Sep_12_2026_06_37_05_PM_umphse.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218618/ChatGPT_Image_Sep_12_2026_06_37_05_PM_umphse.png", 900)}
               alt="Paintings"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -241,8 +260,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218620/ChatGPT_Image_Sep_12_2026_06_38_22_PM_izkgav.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218620/ChatGPT_Image_Sep_12_2026_06_38_22_PM_izkgav.png", 900)}
               alt="Posters"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -259,8 +280,10 @@ function Home() {
             className="featured-card"
           >
             <img
-              src="https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218616/ChatGPT_Image_Sep_12_2026_06_39_41_PM_erhu0n.png"
+              src={optimizeCloudinaryImage("https://res.cloudinary.com/dcbvuidqn/image/upload/v1789218616/ChatGPT_Image_Sep_12_2026_06_39_41_PM_erhu0n.png", 900)}
               alt="Postcards"
+              loading="lazy"
+              decoding="async"
             />
             <div className="featured-overlay">
               <div>
@@ -287,7 +310,7 @@ function Home() {
               key={product.id}
             >
               <img
-                src={product.image}
+                src={optimizeCloudinaryImage(product.image, 800)}
                 alt={product.title}
                 loading="lazy"
               />
