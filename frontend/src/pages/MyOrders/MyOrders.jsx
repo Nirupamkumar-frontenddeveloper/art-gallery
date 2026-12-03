@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../context/productStore";
 import { Link } from "react-router-dom";
 import "./MyOrders.css";
 
@@ -19,7 +20,7 @@ function MyOrders() {
       setLoading(true);
 
       const { data } = await axios.get(
-        `https://artionary-backend.onrender.com/api/orders-by-phone/${phone}`
+        `${API_URL}/orders-by-phone/${phone}`
       );
 
       const sortedOrders = [...data].sort(

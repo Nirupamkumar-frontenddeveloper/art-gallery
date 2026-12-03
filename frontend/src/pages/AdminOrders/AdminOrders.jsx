@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import { API_URL } from "../../context/productStore";
 import "./AdminOrders.css";
+
+// Same login token the Admin Products page uses
+const TOKEN_KEY = "productAdminToken";
 
 function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -12,12 +16,27 @@ function AdminOrders() {
   const [password, setPassword] =
     useState("");
 
-  const [isAuthenticated, setIsAuthenticated] =
-    useState(
-      localStorage.getItem(
-        "adminAuth"
-      ) === "true"
-    );
+  const [token, setToken] = useState(localStorage.getItem(TOKEN_KEY) || "");
+  const isAuthenticated = Boolean(token);
+  const authConfig = { headers: { Authorization: `Bearer ${token}` } };
+
+  const logout = (message = "") => {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken("");
+    setAdminMessage(message);
+  };
+
+  const login = async () => {
+    try {
+      const { data } = await axios.post(`${API_URL}/admin/login`, { password });
+      localStorage.setItem(TOKEN_KEY, data.token);
+      setPassword("");
+      setAdminMessage("");
+      setToken(data.token);
+    } catch (error) {
+      setAdminMessage(error.response?.data?.message || "Could not log in");
+    }
+  };
 
   const [adminMessage, setAdminMessage] = useState("");
 
@@ -31,19 +50,18 @@ function AdminOrders() {
     if (isAuthenticated) {
       fetchOrders();
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchOrders = async () => {
     try {
       setLoading(true);
 
-      const { data } = await axios.get(
-        "https://artionary-backend.onrender.com/api/orders"
-      );
+      const { data } = await axios.get(`${API_URL}/orders`, authConfig);
 
       setOrders(data);
     } catch (error) {
       console.log(error);
+      if (error.response?.status === 401) logout("Your session expired. Please log in again.");
     } finally {
       setLoading(false);
     }
@@ -65,10 +83,9 @@ function AdminOrders() {
 
   try {
     await axios.put(
-      `https://artionary-backend.onrender.com/api/orders/${orderId}/status`,
-      {
-        orderStatus: status,
-      }
+      `${API_URL}/orders/${orderId}/status`,
+      { orderStatus: status },
+      authConfig
     );
   } catch (error) {
     console.log(error);
@@ -134,38 +151,22 @@ function AdminOrders() {
             Artionary Admin
           </h1>
 
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) =>
-              setPassword(
-                e.target.value
-              )
-            }
-          />
-
-          <button
-            onClick={() => {
-              if (
-                password ===
-                "Sonal6341"
-              ) {
-                localStorage.setItem(
-                  "adminAuth",
-                  "true"
-                );
-
-                setIsAuthenticated(
-                  true
-                );
-              } else {
-                setAdminMessage("Wrong Password");
-              }
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              login();
             }}
           >
-            Login
-          </button>
+            <input
+              type="password"
+              placeholder="Enter Password"
+              value={password}
+              autoComplete="current-password"
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <button type="submit">Login</button>
+          </form>
           {adminMessage && (
             <p className="admin-message">{adminMessage}</p>
           )}
@@ -237,13 +238,7 @@ function AdminOrders() {
 
         <button
           className="logout-btn"
-          onClick={() => {
-            localStorage.removeItem(
-              "adminAuth"
-            );
-
-            window.location.reload();
-          }}
+          onClick={() => logout()}
         >
           Logout
         </button>

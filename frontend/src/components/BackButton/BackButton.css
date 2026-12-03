@@ -1,17 +1,17 @@
 .page-back-button-wrap {
-  max-width: 1300px;
-  margin: 24px auto -10px;
-  padding: 0 40px;
+  max-width: 1320px;
+  margin: 24px auto 0;
+  padding: 0 6%;
 }
 
 .checkout-back-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  border: 1px solid #ddd6cc;
+  background: var(--white);
+  border: 1px solid var(--line);
   padding: 11px 18px;
-  border-radius: 30px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   color: #333;
   font-size: 14px;
@@ -19,9 +19,9 @@
 }
 
 .checkout-back-btn:hover {
-  background: #252525;
+  background: var(--ink);
   color: #fff;
-  border-color: #252525;
+  border-color: var(--ink);
 }
 
 @media (max-width: 550px) {

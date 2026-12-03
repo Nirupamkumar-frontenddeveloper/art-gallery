@@ -1,87 +1,152 @@
 .gallery-page {
-  background: #f8f6f3;
   min-height: 100vh;
-  padding: 80px;
+  padding: 40px 6% 100px;
+  background: var(--cream);
 }
 
 .gallery-hero {
+  max-width: 700px;
+  margin: 0 auto 60px;
   text-align: center;
-  margin-bottom: 70px;
 }
 
 .gallery-hero span {
-  color: #b08d57;
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 4px;
   text-transform: uppercase;
+  color: var(--gold);
 }
 
 .gallery-hero h1 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 72px;
-  font-weight: 500;
-  color: #222;
-  margin: 15px 0;
+  margin: 12px 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
 }
 
 .gallery-hero p {
-  color: #666;
-  max-width: 700px;
-  margin: auto;
-  line-height: 1.8;
+  color: var(--muted);
+}
+
+.gallery-count {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-light);
+  color: var(--forest);
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
 .gallery-card {
-  background: #fff;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card.skeleton {
+  min-height: 440px;
+  background: linear-gradient(90deg, var(--white) 25%, var(--line) 50%, var(--white) 75%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.4s infinite;
+}
+
+@keyframes gallery-shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }
 
 .gallery-image {
-  height: 320px;
-  padding: 15px;
-  background: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  padding: 16px;
+  background: var(--white);
 }
 
 .gallery-image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
-  display: block;
+  transition: transform 0.6s var(--ease);
+}
+
+.gallery-card:hover .gallery-image img {
+  transform: scale(1.04);
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .gallery-content {
-  padding: 22px;
   display: flex;
   flex: 1;
   flex-direction: column;
+  padding: 4px 22px 22px;
+  border-top: 1px solid var(--line);
 }
 
 .gallery-content h3 {
-  color: #222;
-  margin-bottom: 10px;
-  font-size: 22px;
+  margin: 16px 0 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.gallery-content h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gallery-content h3 a:hover {
+  color: var(--gold-dark);
 }
 
 .gallery-desc {
-  color: #777;
-  line-height: 1.7;
-  margin-bottom: 18px;
-  font-size: 15px;
   flex: 1;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .gallery-bottom {
@@ -89,95 +154,84 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-top: auto;
 }
 
-.gallery-bottom span {
-  font-size: 22px;
+.gallery-price {
+  font-size: 20px;
   font-weight: 600;
-  color: #222;
+  color: var(--ink);
 }
 
-.gallery-bottom button {
-  border: none;
-  background: #222;
-  color: #fff;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background .3s;
+.gallery-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: all var(--speed) var(--ease);
 }
 
-.gallery-bottom button:hover {
-  background: #b08d57;
+.gallery-add:hover {
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
-/* ---------- 1200px ---------- */
-
-@media (max-width:1200px){
-
-.gallery-grid{
-grid-template-columns:repeat(3,1fr);
+.gallery-add.added {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+  color: var(--forest);
+  cursor: default;
 }
 
-.gallery-image{
-height:300px;
-}
+@media (max-width: 560px) {
+  .gallery-page {
+    padding: 24px 16px 90px;
+  }
 
-}
+  .gallery-hero {
+    margin-bottom: 36px;
+  }
 
-/* ---------- 900px ---------- */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
 
-@media (max-width:900px){
+  .gallery-image {
+    padding: 10px;
+  }
 
-.gallery-page{
-padding:40px 20px;
-}
+  .gallery-content {
+    padding: 0 12px 14px;
+  }
 
-.gallery-hero h1{
-font-size:48px;
-}
+  .gallery-content h3 {
+    margin: 12px 0 6px;
+    font-size: 18px;
+  }
 
-.gallery-grid{
-grid-template-columns:repeat(2,1fr);
-gap:20px;
-}
+  .gallery-desc {
+    display: none;
+  }
 
-.gallery-image{
-height:320px;
-}
+  .gallery-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
 
-}
+  .gallery-price {
+    font-size: 16px;
+  }
 
-/* ---------- 768px ---------- */
-
-@media (max-width:768px){
-
-.gallery-grid{
-grid-template-columns:1fr;
-}
-
-.gallery-image{
-height:380px;
-padding:20px;
-}
-
-.gallery-content{
-padding:20px;
-}
-
-.gallery-content h3{
-font-size:20px;
-}
-
-.gallery-bottom{
-flex-direction:column;
-gap:15px;
-align-items:stretch;
-}
-
-.gallery-bottom button{
-width:100%;
-}
-
+  .gallery-add {
+    justify-content: center;
+    padding: 9px;
+  }
 }

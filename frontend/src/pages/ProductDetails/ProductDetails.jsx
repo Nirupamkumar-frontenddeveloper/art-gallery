@@ -18,17 +18,17 @@ function ProductDetails() {
   const product = products.find((item) => item.id === id);
 
   if (isLoadingProducts && !product) {
-    return (
-      <div className="product-not-found">
-        <h1>Loading Product...</h1>
-      </div>
-    );
+    return <div className="page-loading" aria-live="polite">Loading product...</div>;
   }
 
   if (!product) {
     return (
       <div className="product-not-found">
         <h1>Product Not Found</h1>
+        <p>This piece may have sold out or been removed.</p>
+        <button type="button" className="art-btn" onClick={() => navigate("/")}>
+          Browse the Collection
+        </button>
       </div>
     );
   }

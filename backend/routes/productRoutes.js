@@ -1,6 +1,6 @@
 const express = require("express");
-const crypto = require("crypto");
 const db = require("../firebase");
+const { checkPassword, createToken, requireAdmin, TOKEN_TTL_MS } = require("../middleware/adminAuth");
 
 const router = express.Router();
 
@@ -11,53 +11,6 @@ const clearProductCache = () => {
   productCache = null;
 };
 
-// Move this to an environment variable before sharing server source publicly.
-const ADMIN_PASSWORD = "Sonal1234";
-const TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
-
-const createToken = () => {
-  const payload = Buffer.from(
-    JSON.stringify({ expiresAt: Date.now() + TOKEN_TTL_MS })
-  ).toString("base64url");
-  const signature = crypto
-    .createHmac("sha256", ADMIN_PASSWORD)
-    .update(payload)
-    .digest("base64url");
-
-  return `${payload}.${signature}`;
-};
-
-const requireAdmin = (req, res, next) => {
-  const token = req.headers.authorization?.replace("Bearer ", "");
-
-  if (!token) {
-    return res.status(401).json({ message: "Admin login required" });
-  }
-
-  const [payload, signature] = token.split(".");
-  const expectedSignature = crypto
-    .createHmac("sha256", ADMIN_PASSWORD)
-    .update(payload)
-    .digest("base64url");
-
-  try {
-    const validSignature = crypto.timingSafeEqual(
-      Buffer.from(signature || ""),
-      Buffer.from(expectedSignature)
-    );
-    const { expiresAt } = JSON.parse(
-      Buffer.from(payload, "base64url").toString("utf8")
-    );
-
-    if (!validSignature || Date.now() > expiresAt) {
-      throw new Error("Invalid token");
-    }
-
-    next();
-  } catch {
-    return res.status(401).json({ message: "Your admin session has expired" });
-  }
-};
 
 const normaliseProduct = (body) => {
   const image = String(body.image || "").trim();
@@ -126,7 +79,7 @@ const validateCoupon = (coupon) => {
 };
 
 router.post("/admin/login", (req, res) => {
-  if (req.body.password !== ADMIN_PASSWORD) {
+  if (!checkPassword(req.body.password)) {
     return res.status(401).json({ message: "Incorrect password" });
   }
 

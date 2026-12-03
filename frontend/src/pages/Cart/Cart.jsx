@@ -1,143 +1,106 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { FaMinus, FaPlus, FaTrashAlt, FaArrowRight, FaShoppingBag } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import "./Cart.css";
 
 function Cart() {
   const navigate = useNavigate();
+  const { cartItems, cartCount, removeFromCart, increaseQty, decreaseQty } = useCart();
 
-  const {
-    cartItems,
-    removeFromCart,
-    increaseQty,
-    decreaseQty,
-  } = useCart();
-
-  const total = cartItems.reduce(
-    (sum, item) =>
-      sum + item.price * item.quantity,
-    0
-  );
+  const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   const handleCheckout = () => {
     navigate("/checkout", {
-      state: {
-        type: "cart",
-        items: cartItems,
-        total,
-      },
+      state: { type: "cart", items: cartItems, total },
     });
   };
 
   return (
-    <div className="cart-page">
-
-      <div className="cart-header">
-        <span>YOUR SELECTIONS</span>
+    <main className="cart-page">
+      <header className="cart-header">
+        <span>Your Selections</span>
         <h1>Shopping Cart</h1>
-      </div>
+      </header>
 
       {cartItems.length === 0 ? (
         <div className="empty-cart">
-          <h2>Your Cart Is Empty</h2>
-          <p>
-            Add some beautiful artwork
-            to get started.
-          </p>
+          <FaShoppingBag className="empty-cart-icon" />
+          <h2>Your cart is empty</h2>
+          <p>Add some beautiful artwork to get started.</p>
+          <Link to="/" className="art-btn">Start Shopping</Link>
         </div>
       ) : (
-        <>
-          <div className="cart-items">
-
+        <div className="cart-layout">
+          <ul className="cart-items">
             {cartItems.map((item) => (
-              <div
-                className="cart-item"
-                key={item.id}
-              >
-
-                <img
-                  src={item.image}
-                  alt={item.title}
-                />
+              <li className="cart-item" key={item.id}>
+                <Link to={`/product/${item.id}`} className="cart-thumb">
+                  <img src={item.image} alt={item.title} />
+                </Link>
 
                 <div className="cart-info">
+                  <span className="cart-category">{item.category}</span>
+                  <h3>
+                    <Link to={`/product/${item.id}`}>{item.title}</Link>
+                  </h3>
+                  <p className="item-price">₹{item.price} each</p>
 
-                  <h3>{item.title}</h3>
+                  <div className="cart-controls">
+                    <div className="quantity-box">
+                      <button
+                        type="button"
+                        onClick={() => decreaseQty(item.id)}
+                        disabled={item.quantity <= 1}
+                        aria-label="Decrease quantity"
+                      >
+                        <FaMinus />
+                      </button>
+                      <span aria-live="polite">{item.quantity}</span>
+                      <button type="button" onClick={() => increaseQty(item.id)} aria-label="Increase quantity">
+                        <FaPlus />
+                      </button>
+                    </div>
 
-                  <p className="item-price">
-                    ₹{item.price}
-                  </p>
-
-                  <p className="item-total">
-                    Total :
-                    ₹
-                    {item.price *
-                      item.quantity}
-                  </p>
-
+                    <button type="button" className="remove-btn" onClick={() => removeFromCart(item.id)}>
+                      <FaTrashAlt /> Remove
+                    </button>
+                  </div>
                 </div>
 
-                <div className="quantity-box">
-
-                  <button
-                    onClick={() =>
-                      decreaseQty(item.id)
-                    }
-                  >
-                    −
-                  </button>
-
-                  <span>
-                    {item.quantity}
-                  </span>
-
-                  <button
-                    onClick={() =>
-                      increaseQty(item.id)
-                    }
-                  >
-                    +
-                  </button>
-
-                </div>
-
-                <button
-                  className="remove-btn"
-                  onClick={() =>
-                    removeFromCart(item.id)
-                  }
-                >
-                  Remove
-                </button>
-
-              </div>
+                <p className="item-total">₹{item.price * item.quantity}</p>
+              </li>
             ))}
+          </ul>
 
-          </div>
+          <aside className="cart-summary">
+            <h2>Order Summary</h2>
 
-          <div className="cart-summary">
+            <dl>
+              <div>
+                <dt>Items ({cartCount})</dt>
+                <dd>₹{total}</dd>
+              </div>
+              <div>
+                <dt>Shipping</dt>
+                <dd>Calculated at checkout</dd>
+              </div>
+              <div className="summary-total">
+                <dt>Total</dt>
+                <dd>₹{total}</dd>
+              </div>
+            </dl>
 
-            <div className="summary-top">
-              <h2>
-                Total Amount
-              </h2>
-
-              <h1>
-                ₹{total}
-              </h1>
-            </div>
-
-            <button
-              className="checkout-btn"
-              onClick={handleCheckout}
-            >
-              Proceed To Checkout →
+            <button type="button" className="cart-checkout-btn" onClick={handleCheckout}>
+              Proceed to Checkout <FaArrowRight />
             </button>
 
-          </div>
-        </>
+            <Link to="/#products" className="continue-link">
+              Continue shopping
+            </Link>
+          </aside>
+        </div>
       )}
-
-    </div>
+    </main>
   );
 }
 

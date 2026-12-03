@@ -1,6 +1,6 @@
 .checkout-page {
   min-height: 100vh;
-  background: #f8f6f3;
+  background: var(--cream);
   padding: 50px 40px 80px;
 }
 
@@ -28,16 +28,16 @@
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 600;
-  color: #b08d57;
+  color: var(--gold);
   margin-bottom: 6px;
 }
 
 .checkout-header h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display);
   font-size: 42px;
   font-weight: 600;
-  color: #252525;
+  color: var(--ink);
 }
 
 .checkout-back-btn {
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 8px;
   background: transparent;
-  border: 1px solid #ddd6cc;
+  border: 1px solid var(--line);
   padding: 11px 18px;
   border-radius: 30px;
   cursor: pointer;
@@ -55,9 +55,9 @@
 }
 
 .checkout-back-btn:hover {
-  background: #252525;
+  background: var(--ink);
   color: #fff;
-  border-color: #252525;
+  border-color: var(--ink);
 }
 
 /* ================= MAIN LAYOUT ================= */
@@ -72,7 +72,7 @@
 .checkout-left,
 .checkout-right {
   background: #fff;
-  border: 1px solid #ebe7e1;
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 32px;
   box-shadow: 0 10px 35px rgba(35, 30, 25, 0.05);
@@ -98,7 +98,7 @@
   align-items: center;
   justify-content: center;
   background: #f6f1e9;
-  color: #b08d57;
+  color: var(--gold);
   border-radius: 14px;
   font-size: 18px;
   flex-shrink: 0;
@@ -106,7 +106,7 @@
 
 .checkout-section-title h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display);
   font-size: 30px;
   line-height: 1;
   font-weight: 600;
@@ -177,7 +177,7 @@
 
 .product-meta h4 {
   margin: 0;
-  color: #b08d57;
+  color: var(--gold);
   font-size: 19px;
   font-weight: 600;
 }
@@ -214,11 +214,11 @@
   padding-top: 18px !important;
   border-top: 1px dashed #d8d1c8;
   font-size: 19px !important;
-  color: #222 !important;
+  color: var(--ink) !important;
 }
 
 .total-row strong {
-  color: #b08d57 !important;
+  color: var(--gold) !important;
   font-size: 22px;
 }
 
@@ -270,7 +270,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #b08d57;
+  border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.1);
 }
 
@@ -302,7 +302,7 @@
   width: 100%;
   margin-top: 5px;
   border: none;
-  background: #252525;
+  background: var(--ink);
   color: #fff;
   padding: 17px 20px;
   border-radius: 12px;
@@ -314,7 +314,7 @@
 }
 
 .checkout-btn:hover:not(:disabled) {
-  background: #b08d57;
+  background: var(--gold);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(176, 141, 87, 0.25);
 }
@@ -360,14 +360,14 @@
 }
 
 .checkout-empty h2 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display);
   font-size: 36px;
   margin-bottom: 20px;
 }
 
 .checkout-empty button {
   border: none;
-  background: #252525;
+  background: var(--ink);
   color: #fff;
   padding: 13px 22px;
   border-radius: 30px;
@@ -795,9 +795,9 @@
 .coupon-row { display: block !important; padding: 14px 0; }
 .coupon-row label { display: block; margin-bottom: 8px; color: #4d4b46; font-size: 13px; font-weight: 600; }
 .coupon-controls { display: flex; gap: 8px; }
-.coupon-controls input { min-width: 0; flex: 1; border: 1px solid #ddd6cc; border-radius: 8px; padding: 10px 12px; font: inherit; text-transform: uppercase; }
-.coupon-controls button { border: 0; border-radius: 8px; background: #617564; color: #fff; padding: 0 15px; cursor: pointer; font-weight: 700; }
+.coupon-controls input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; text-transform: uppercase; }
+.coupon-controls button { border: 0; border-radius: 8px; background: var(--sage-deep); color: #fff; padding: 0 15px; cursor: pointer; font-weight: 700; }
 .coupon-row small { display: block; margin-top: 7px; font-size: 12px; }.coupon-success { color: #387143; }.coupon-error { color: #b34c4c; }
-.coupon-options { margin-top: 14px; }.coupon-options > span { display: block; margin-bottom: 8px; color: #6f6a61; font-size: 12px; font-weight: 600; }.coupon-options > div { display: flex; flex-wrap: wrap; gap: 7px; }.coupon-options button { border: 1px dashed #b08d57; border-radius: 999px; background: #fffaf2; color: #87662f; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.coupon-options { margin-top: 14px; }.coupon-options > span { display: block; margin-bottom: 8px; color: #6f6a61; font-size: 12px; font-weight: 600; }.coupon-options > div { display: flex; flex-wrap: wrap; gap: 7px; }.coupon-options button { border: 1px dashed var(--gold); border-radius: 999px; background: #fffaf2; color: var(--gold-dark); padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .discount-row strong { color: #387143; }
 .coupon-calculation { margin: -2px 0 8px; color: #687168; font-size: 12px; text-align: right; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../context/productStore";
 import "./OrderDetails.css";
 
 function OrderDetails() {
@@ -15,7 +16,7 @@ function OrderDetails() {
   const fetchOrder = async () => {
     try {
       const { data } = await axios.get(
-        `https://artionary-backend.onrender.com/api/orders/${id}`
+        `${API_URL}/orders/${id}`
       );
 
       setOrder(data);

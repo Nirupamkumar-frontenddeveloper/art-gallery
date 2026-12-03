@@ -406,7 +406,7 @@ function Checkout() {
 
         const { data } =
           await axios.post(
-            "https://artionary-backend.onrender.com/api/create-order",
+            `${API_URL}/create-order`,
             {
               amount:
                 Math.round(
@@ -414,6 +414,11 @@ function Checkout() {
                 ),
               couponCode: appliedCoupon?.code,
               productIds,
+              // The server prices the order from these, not from `amount`
+              items:
+                checkoutData.type === "single"
+                  ? [{ id: checkoutData.product.id, quantity: 1 }]
+                  : checkoutData.items.map((item) => ({ id: item.id, quantity: item.quantity })),
             }
           );
 
@@ -468,7 +473,7 @@ function Checkout() {
 
                 const verify =
                   await axios.post(
-                    "https://artionary-backend.onrender.com/api/verify-payment",
+                    `${API_URL}/verify-payment`,
                     {
 
                       ...response,

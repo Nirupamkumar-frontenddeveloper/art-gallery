@@ -1,24 +1,64 @@
+/* =========================================================
+   ARTIONARY — design tokens
+   Same palette the site already uses, now in one place.
+   Use var(--name) in any page CSS instead of retyping hex codes.
+   ========================================================= */
 :root {
+  /* Brand: sage */
   --primary-bg: #acbdad;
   --primary-dark: #95a796;
   --primary-light: #c5d1c6;
+  --sage-deep: #617564;
+  --forest: #3f5144;
 
+  /* Brand: gold accent */
+  --gold: #b08d57;
+  --gold-dark: #87662f;
+  --gold-soft: rgba(176, 141, 87, 0.12);
+
+  /* Neutrals */
+  --ink: #222222;
+  --ink-soft: #4d5b4e;
+  --muted: #666666;
+  --cream: #f8f6f3;
+  --paper: #f7f8f7;
+  --line: #ece7df;
   --white: #ffffff;
+  --danger: #ef4444;
 
+  /* Legacy names (kept so existing CSS keeps working) */
   --text-primary: #ffffff;
   --text-secondary: #f5f5f5;
-
   --border-color: rgba(255, 255, 255, 0.3);
-
   --hover-bg: rgba(255, 255, 255, 0.15);
-
   --shadow: rgba(0, 0, 0, 0.08);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+
+  /* Shape & depth */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 4px 14px rgba(34, 34, 34, 0.06);
+  --shadow-md: 0 12px 30px rgba(34, 34, 34, 0.08);
+  --shadow-gold: 0 12px 25px rgba(176, 141, 87, 0.25);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 0.3s;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
@@ -29,37 +69,128 @@ body,
 }
 
 body {
-  background: #f7f8f7;
-  color: #4d5b4e;
-  font-family: "Montserrat", sans-serif;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Shared button ---------- */
 .art-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 
   text-decoration: none;
   padding: 12px 22px;
 
-  border-radius: 50px;
-  background: #222;
-  color: white;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
 
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 1px;
 
-  border: 1px solid #222;
-  transition: all 0.3s ease;
+  border: 1px solid var(--ink);
+  transition:
+    background var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
 }
 
 .art-btn:hover {
-  background: #b08d57;
-  border-color: #b08d57;
-
+  background: var(--gold);
+  border-color: var(--gold);
   transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
 
-  box-shadow: 0 12px 25px rgba(176, 141, 87, 0.25);
+.art-btn:active {
+  transform: translateY(-1px);
+}
+
+/* ---------- Page loading / empty states ---------- */
+.page-loading,
+.empty-state {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.page-loading::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  animation: spin 0.8s linear infinite;
+}
+
+.empty-state h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respect people who turn off animations in their OS */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
