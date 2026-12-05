@@ -79,10 +79,6 @@ function Home() {
       .catch((error) => console.error("Failed to fetch reviews:", error));
   }, []);
 
-  const averageRating = reviews.length
-    ? (reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviews.length).toFixed(1)
-    : null;
-
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !comment.trim()) return;
@@ -155,23 +151,6 @@ function Home() {
               Request a Custom Piece
             </a>
           </div>
-
-          <ul className="hero-stats">
-            <li>
-              <strong>{COLLECTIONS.length}</strong>
-              <span>Collections</span>
-            </li>
-            <li>
-              <strong>100%</strong>
-              <span>Handcrafted</span>
-            </li>
-            {averageRating && (
-              <li>
-                <strong>{averageRating}★</strong>
-                <span>{reviews.length} Reviews</span>
-              </li>
-            )}
-          </ul>
         </div>
 
         <div className="hero-right">
