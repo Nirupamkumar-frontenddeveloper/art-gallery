@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaEdit, FaEye, FaEyeSlash, FaTrash, FaUpload } from "react-icons/fa";
 import { API_URL, useProducts } from "../../context/productStore";
+import "../AdminOrders/AdminOrders.css";
 import "./AdminProducts.css";
 
 const emptyProduct = {

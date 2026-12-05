@@ -194,3 +194,47 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Responsive safety net (all screen sizes) ---------- */
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span,
+strong,
+td,
+li {
+  overflow-wrap: break-word;
+}
+
+/* Grid/flex children may shrink below their content width */
+[class*="grid"] > *,
+[class*="layout"] > * {
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  /* Stop iOS zooming into form fields */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .art-btn {
+    padding: 11px 16px;
+    letter-spacing: 0.5px;
+  }
+}

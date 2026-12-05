@@ -10,7 +10,7 @@
 .admin-login-box .password-field input { margin-bottom: 0; padding-right: 46px; }
 .password-visibility-btn { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); display: grid; width: 36px !important; height: 36px; place-items: center; padding: 0 !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: #7c756b !important; box-shadow: none !important; }
 .password-visibility-btn:hover { color: var(--gold) !important; filter: none !important; transform: translateY(-50%) !important; }
-.product-admin-layout { display: grid; grid-template-columns: minmax(310px, 420px) 1fr; gap: 28px; align-items: start; }
+.product-admin-layout { display: grid; grid-template-columns: minmax(min(310px, 100%), 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .product-form, .product-list { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 25px rgba(28, 38, 28, .05); padding: 24px; }
 .product-form { position: sticky; top: 118px; }
 .product-form h2, .product-list h2 { font: 600 30px var(--font-display); color: var(--ink); margin: 0 0 18px; }
