@@ -296,12 +296,7 @@
 .home .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s var(--ease);
-}
-
-.home .product-card:hover .product-image img {
-  transform: scale(1.05);
+  object-fit: contain; /* show the full product image, never crop */
 }
 
 .home .product-badge {
