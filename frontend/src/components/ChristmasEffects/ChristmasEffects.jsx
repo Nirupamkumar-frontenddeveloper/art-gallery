@@ -5,6 +5,8 @@ import "./ChristmasEffects.css";
 // with the Early Bird offer when it reaches the middle of the screen.
 // To switch it off after the holidays, remove <ChristmasEffects /> from App.jsx.
 
+// Santa sleigh + gift drop with the offer. Set to true to bring it back.
+const SHOW_SANTA = false;
 const SLEIGH_INTERVAL_MS = 25000;
 const FLIGHT_MS = 12000; // must match the .flying animation duration in the CSS
 const OFFER_TEXT = "Early Bird Offer";
@@ -126,8 +128,8 @@ function ChristmasEffects() {
     resize();
     draw();
     window.addEventListener("resize", resize);
-    timers.push(setTimeout(flySleigh, 3000));
-    const sleighTimer = setInterval(flySleigh, SLEIGH_INTERVAL_MS);
+    if (SHOW_SANTA) timers.push(setTimeout(flySleigh, 3000));
+    const sleighTimer = SHOW_SANTA ? setInterval(flySleigh, SLEIGH_INTERVAL_MS) : null;
 
     return () => {
       cancelAnimationFrame(frameId);
@@ -140,7 +142,7 @@ function ChristmasEffects() {
   return (
     <div className="christmas-effects" aria-hidden="true">
       <canvas ref={canvasRef} className="snow-canvas" />
-      <div ref={sleighRef} className="santa-sleigh">
+      <div ref={sleighRef} className="santa-sleigh" hidden={!SHOW_SANTA}>
         <span className="reindeer">🦌</span>
         <span className="reindeer">🦌</span>
         <span className="reindeer">🦌</span>
