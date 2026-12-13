@@ -1,0 +1,143 @@
+.christmas-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none; /* never blocks clicks */
+  overflow: hidden;
+}
+
+.snow-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Santa's sleigh ---------- */
+.santa-sleigh {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 64px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(110vw); /* reindeer emojis face left, so the sleigh flies right-to-left */
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.santa-sleigh .reindeer:nth-child(2) { margin-top: -10px; }
+.santa-sleigh .sleigh { margin-left: 10px; font-size: 70px; }
+.santa-sleigh .santa { margin-left: -58px; margin-bottom: 24px; font-size: 52px; }
+
+/* 12s must match FLIGHT_MS in ChristmasEffects.jsx */
+.santa-sleigh.flying {
+  animation: sleigh-fly 12s linear forwards;
+}
+
+@keyframes sleigh-fly {
+  0%   { opacity: 1; transform: translate(110vw, 0); }
+  25%  { transform: translate(70vw, -20px); }
+  50%  { transform: translate(calc(50vw - 200px), 12px); }
+  75%  { transform: translate(0vw, -16px); }
+  100% { opacity: 1; transform: translate(-60vw, 0); }
+}
+
+/* ---------- Gift drop + offer ---------- */
+.gift-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.xmas-gift {
+  position: absolute;
+  transform: translate(-50%, 0);
+}
+
+.xmas-gift-box {
+  font-size: 54px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.xmas-gift.falling .xmas-gift-box {
+  animation: gift-fall 1.4s cubic-bezier(0.45, 0, 0.8, 0.6) forwards;
+}
+
+.xmas-gift.opened .xmas-gift-box {
+  animation: gift-pop 0.5s ease-out forwards;
+  transform: translateY(var(--fall));
+}
+
+@keyframes gift-fall {
+  0%   { transform: translateY(0) rotate(0deg); }
+  60%  { transform: translateY(calc(var(--fall) * 0.6)) rotate(-12deg); }
+  100% { transform: translateY(var(--fall)) rotate(8deg); }
+}
+
+@keyframes gift-pop {
+  0%   { transform: translateY(var(--fall)) scale(1); opacity: 1; }
+  50%  { transform: translateY(var(--fall)) scale(1.4); opacity: 1; }
+  100% { transform: translateY(var(--fall)) scale(0.2); opacity: 0; }
+}
+
+.xmas-offer {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  min-width: 230px;
+  padding: 16px 26px;
+  border: 2px dashed #e6cfa6;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #b3202a, #7d121a);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(125, 18, 26, 0.45), 0 0 24px rgba(255, 215, 140, 0.6);
+  opacity: 0;
+  transform: translate(-50%, var(--fall)) scale(0.2);
+}
+
+.xmas-gift.opened .xmas-offer {
+  animation: offer-burst 5s ease-out forwards;
+}
+
+@keyframes offer-burst {
+  0%   { opacity: 0; transform: translate(-50%, var(--fall)) scale(0.2); }
+  10%  { opacity: 1; transform: translate(-50%, calc(var(--fall) - 40px)) scale(1.15); }
+  16%  { transform: translate(-50%, calc(var(--fall) - 30px)) scale(1); }
+  85%  { opacity: 1; transform: translate(-50%, calc(var(--fall) - 30px)) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, calc(var(--fall) - 60px)) scale(0.9); }
+}
+
+.xmas-offer-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f7e3bd;
+}
+
+.xmas-offer-discount {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display, serif);
+  font-size: 38px;
+  line-height: 1.05;
+  text-shadow: 0 0 12px rgba(255, 220, 150, 0.8);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .santa-sleigh { font-size: 40px; }
+  .santa-sleigh .sleigh { font-size: 44px; }
+  .santa-sleigh .santa { font-size: 32px; margin-left: -36px; margin-bottom: 14px; }
+  .xmas-gift-box { font-size: 40px; }
+  .xmas-offer { min-width: 190px; padding: 12px 18px; }
+  .xmas-offer-discount { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-effects { display: none; }
+}

@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import BackButton from "./components/BackButton/BackButton";
+import ChristmasEffects from "./components/ChristmasEffects/ChristmasEffects";
 
 const Home = lazy(() => import("./pages/Home/Home"));
 const Gallery = lazy(() => import("./pages/Gallery/Gallery"));
@@ -21,6 +22,7 @@ function App() {
       <Navbar />
       <ScrollToTop />
       <BackButton />
+      <ChristmasEffects />
       <Suspense fallback={<main className="page-loading" aria-live="polite">Loading page...</main>}>
         <Routes>
           <Route path="/" element={<Home />} />
