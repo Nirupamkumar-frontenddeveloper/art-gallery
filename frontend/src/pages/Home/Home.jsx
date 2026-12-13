@@ -22,14 +22,15 @@ const CLOUDINARY = "https://res.cloudinary.com/dcbvuidqn/image/upload";
 
 // Add a new collection here and it shows up on the home page automatically.
 const COLLECTIONS = [
-  { title: "Bookmarks", to: "/paintings/bookmarks", image: `${CLOUDINARY}/v1789218625/ChatGPT_Image_Sep_12_2026_06_31_48_PM_wdcpky.png` },
-  { title: "Prints", to: "/paintings/prints", image: `${CLOUDINARY}/v1789218616/ChatGPT_Image_Sep_12_2026_06_33_09_PM_bbys2o.png` },
-  { title: "Journals", to: "/paintings/journals", image: `${CLOUDINARY}/v1789218617/ChatGPT_Image_Sep_12_2026_06_35_04_PM_t0xduw.png` },
+  // { title: "Bookmarks", to: "/paintings/bookmarks", image: `${CLOUDINARY}/v1789218625/ChatGPT_Image_Sep_12_2026_06_31_48_PM_wdcpky.png` },
+  // { title: "Prints", to: "/paintings/prints", image: `${CLOUDINARY}/v1789218616/ChatGPT_Image_Sep_12_2026_06_33_09_PM_bbys2o.png` },
+  { title: "Paintings", to: "/paintings/paintings", image: `${CLOUDINARY}/v1785337299/SKM_C55826071122421_gzs3b1.jpg` },
+  { title: "Calendars", to: "/paintings/calendars", image: `${CLOUDINARY}/v1797161491/WhatsApp_Image_2026-12-13_at_5.00.06_PM_qcw6b0.jpg` },
+  { title: "Planner", to: "/planner", image: `${CLOUDINARY}/v1796058330/Yellow_and_Blue_Illustrated_Italian_Lemon_Drinks_Annual_Full_Year_Planner_xy6sxz.jpg` },
+  { title: "Journals", to: "/paintings/journals", image: `${CLOUDINARY}/v1797162299/WhatsApp_Image_2026-12-13_at_5.13.08_PM_twhu2t.jpg` },
   { title: "Notepad", to: "/paintings/notepad", image: `${CLOUDINARY}/v1789218615/ChatGPT_Image_Sep_12_2026_06_36_01_PM_urh0v9.png` },
-  { title: "Planner", to: "/planner", image: `${CLOUDINARY}/v1796057543/ee2a72a1-5888-435d-8721-d468dd03e7ac_ljcbyr.png` },
-  { title: "Paintings", to: "/paintings/paintings", image: `${CLOUDINARY}/v1789218618/ChatGPT_Image_Sep_12_2026_06_37_05_PM_umphse.png` },
-  { title: "Posters", to: "/paintings/posters", image: `${CLOUDINARY}/v1789218620/ChatGPT_Image_Sep_12_2026_06_38_22_PM_izkgav.png` },
-  { title: "Postcards", to: "/paintings/postcards", image: `${CLOUDINARY}/v1789218616/ChatGPT_Image_Sep_12_2026_06_39_41_PM_erhu0n.png` },
+  // { title: "Posters", to: "/paintings/posters", image: `${CLOUDINARY}/v1789218620/ChatGPT_Image_Sep_12_2026_06_38_22_PM_izkgav.png` },
+  // { title: "Postcards", to: "/paintings/postcards", image: `${CLOUDINARY}/v1789218616/ChatGPT_Image_Sep_12_2026_06_39_41_PM_erhu0n.png` },
 ];
 
 const REASONS = [

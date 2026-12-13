@@ -3,12 +3,13 @@ import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/
 import "./Footer.css";
 
 const SHOP_LINKS = [
-  ["Bookmarks", "/paintings/bookmarks"],
-  ["Prints", "/paintings/prints"],
-  ["Journals", "/paintings/journals"],
-  ["Planner", "/planner"],
+  // ["Bookmarks", "/paintings/bookmarks"],
+  // ["Prints", "/paintings/prints"],
   ["Paintings", "/paintings/paintings"],
-  ["Postcards", "/paintings/postcards"],
+  ["Calendars", "/paintings/calendars"],
+  ["Planner", "/planner"],
+  ["Journals", "/paintings/journals"],
+  // ["Postcards", "/paintings/postcards"],
 ];
 
 function Footer() {

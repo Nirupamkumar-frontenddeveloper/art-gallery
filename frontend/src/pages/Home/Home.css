@@ -221,12 +221,7 @@
 .featured-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease);
-}
-
-.featured-card:hover img {
-  transform: scale(1.07);
+  object-fit: contain; /* show the full image, never crop */
 }
 
 .featured-overlay {
@@ -257,11 +252,6 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #e6cfa6;
-  transition: gap var(--speed) var(--ease);
-}
-
-.featured-card:hover .collection-link {
-  gap: 14px;
 }
 
 /* ---------- BEST SELLERS ---------- */

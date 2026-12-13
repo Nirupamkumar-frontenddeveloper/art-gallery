@@ -17,7 +17,7 @@ const emptyProduct = {
   bestSeller: false,
 };
 
-const categories = ["bookmarks", "prints", "journals", "notepad", "planner", "paintings", "posters", "postcards"];
+const categories = ["bookmarks", "prints", "journals", "notepad", "planner", "calendars", "paintings", "posters", "postcards"];
 
 function AdminProducts() {
   const { products, refreshProducts } = useProducts();
