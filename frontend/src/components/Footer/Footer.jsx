@@ -8,7 +8,7 @@ const SHOP_LINKS = [
   ["Paintings", "/paintings/paintings"],
   ["Calendars", "/paintings/calendars"],
   ["Planner", "/planner"],
-  ["Journals", "/paintings/journals"],
+  // ["Journals", "/paintings/journals"],
   // ["Postcards", "/paintings/postcards"],
 ];
 

@@ -27,8 +27,8 @@ const COLLECTIONS = [
   { title: "Paintings", to: "/paintings/paintings", image: `${CLOUDINARY}/v1785337299/SKM_C55826071122421_gzs3b1.jpg` },
   { title: "Calendars", to: "/paintings/calendars", image: `${CLOUDINARY}/v1797161491/WhatsApp_Image_2026-12-13_at_5.00.06_PM_qcw6b0.jpg` },
   { title: "Planner", to: "/planner", image: `${CLOUDINARY}/v1796058330/Yellow_and_Blue_Illustrated_Italian_Lemon_Drinks_Annual_Full_Year_Planner_xy6sxz.jpg` },
-  { title: "Journals", to: "/paintings/journals", image: `${CLOUDINARY}/v1797162299/WhatsApp_Image_2026-12-13_at_5.13.08_PM_twhu2t.jpg` },
-  { title: "Notepad", to: "/paintings/notepad", image: `${CLOUDINARY}/v1789218615/ChatGPT_Image_Sep_12_2026_06_36_01_PM_urh0v9.png` },
+  // { title: "Journals", to: "/paintings/journals", image: `${CLOUDINARY}/v1797162299/WhatsApp_Image_2026-12-13_at_5.13.08_PM_twhu2t.jpg` },
+  { title: "Notepad", to: "/paintings/notepad", image: `${CLOUDINARY}/v1797162299/WhatsApp_Image_2026-12-13_at_5.13.08_PM_twhu2t.jpg` },
   // { title: "Posters", to: "/paintings/posters", image: `${CLOUDINARY}/v1789218620/ChatGPT_Image_Sep_12_2026_06_38_22_PM_izkgav.png` },
   // { title: "Postcards", to: "/paintings/postcards", image: `${CLOUDINARY}/v1789218616/ChatGPT_Image_Sep_12_2026_06_39_41_PM_erhu0n.png` },
 ];
